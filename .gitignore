@@ -10,6 +10,39 @@ AdobeXd/BFSI-AEM-Financial-Services.zip
 
 # OS / editor cruft
 desktop.ini
+.DS_Store
+Thumbs.db
 
 # Local Claude Code settings (machine-specific, not shared)
 .claude/settings.local.json
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.toc
+
+# Compiled PDFs (keep source .tex only)
+output/**/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Build planning (not shipped)
+.planning/
+
+# Session-specific (users may want to keep these — uncomment to ignore)
+# output/
