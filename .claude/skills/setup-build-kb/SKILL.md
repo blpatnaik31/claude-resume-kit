@@ -10,7 +10,7 @@ user-invocable: true
 Parse `$ARGUMENTS`:
 - Empty → full build (all phases)
 - Phase number (e.g., `3`) → resume from that phase
-- "experience" / "bundles" / "skills" / "pubs" / "reframing" / "significance" → run only that component
+- "experience" / "bundles" / "skills" / "pubs" / "reframing" / "significance" / "metrics" → run only that component
 - "status" → show what's built and what's missing
 
 ---
@@ -299,6 +299,30 @@ Progress: "Significance research — [N] achievements with field context, [M] fi
 
 ---
 
+## Phase 7: Build Verified Metrics Table
+
+**Goal:** A whitelist of every quantitative claim (percentages, dollar figures, counts) that generation and critique can check against, closing the gap where a bullet cites a number not actually supported by any experience file.
+
+**Read:** All experience files from Phase 1 (Key Results / quantitative content in each achievement).
+
+**Build** `resume_builder/support/verified_metrics.md`:
+
+```markdown
+# Verified Metrics Table
+
+> Fabrication rule: if a metric is not in this table, do not use it. Write directional language instead.
+
+| ID | Metric | Value | Source (Experience File / Achievement ID) | Context |
+|----|--------|-------|--------------------------------------------|---------|
+| M1 | [what it measures] | [exact number from source] | [experience_<position>.md — Achievement <ID>] | [one line — what produced this number] |
+```
+
+**Extraction rule:** Only include a number that appears verbatim (or as simple arithmetic restated, e.g. "3 of 4" → "75%") in an experience file's Key Results. Do not infer, round generously, or combine numbers from different achievements into a new figure.
+
+Progress: "Built verified metrics table — [N] traceable metrics across [M] positions"
+
+---
+
 ## Final: Status Report
 
 After all phases complete (or after the requested subset), present:
@@ -312,6 +336,7 @@ After all phases complete (or after the requested subset), present:
 | Reframing guide | `support/achievement_reframing_guide.md` | [DONE/MISSING] | [N entries] |
 | Bundles | `bundles/bundle_*.md` | [DONE/MISSING] | [N bundles] |
 | Significance | `support/significance_*.md` | [DONE/MISSING] | [N files] |
+| Verified Metrics | `support/verified_metrics.md` | [DONE/MISSING] | [N metrics] |
 
 ### Ready for Generation?
 - [ ] At least 1 experience file with 5+ achievements
@@ -320,6 +345,7 @@ After all phases complete (or after the requested subset), present:
 - [ ] Pub metadata complete
 - [ ] Reframing guide covers all achievements
 - [ ] Significance files for cover letter depth
+- [ ] Verified metrics table built (required for the Metric Verification Gate in `/make-resume`)
 
 If all checked: "Knowledge base is ready. Save a JD to `JDs/` and run `/make-resume JDs/<filename>.txt`"
 If gaps: "[List what's missing and which phase to re-run]"

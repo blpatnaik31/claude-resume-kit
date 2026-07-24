@@ -10,13 +10,14 @@ Detailed reference for claude-resume-kit. For the quick overview, see [README.md
 claude-resume-kit/
 ├── CLAUDE.md                          # Auto-loaded project instructions
 ├── config.md                          # Your personal configuration
-├── .claude/skills/                    # 6 skills (invoked as /skill-name)
+├── .claude/skills/                    # 7 skills (invoked as /skill-name)
 │   ├── setup-extract/SKILL.md         # Extract from papers → structured data
 │   ├── setup-build-kb/SKILL.md        # Synthesize KB from extractions
 │   ├── make-resume/SKILL.md           # JD → tailored resume/CV (.tex)
 │   ├── make-cl/SKILL.md              # Session → cover letter (.tex)
 │   ├── edit-resume/SKILL.md           # Edit from critique/feedback
-│   └── critique/SKILL.md             # Independent quality review
+│   ├── critique/SKILL.md             # Independent quality review
+│   └── optimize-linkedin/SKILL.md    # LinkedIn profile edits (optional module, see below)
 ├── resume_builder/
 │   ├── reference/                     # Generation rules and protocols
 │   │   ├── shared_ops.md              # Session workflow (all skills read this)
@@ -36,7 +37,7 @@ claude-resume-kit/
 │   ├── examples/                      # Fictional "Dr. Jordan Chen" — full worked example
 │   ├── experience/                    # YOUR experience files (built by /setup-build-kb)
 │   ├── bundles/                       # YOUR role-type bundles (built by /setup-build-kb)
-│   └── support/                       # Skills taxonomy, pub metadata, AI fingerprint rules
+│   └── support/                       # Skills taxonomy, pub metadata, AI fingerprint rules, verified metrics
 ├── knowledge_base/
 │   ├── extractions/                   # Paper extractions (built by /setup-extract)
 │   ├── papers/                        # Drop your PDFs / .tex source here
@@ -181,6 +182,34 @@ Each skill is a markdown file in `.claude/skills/<name>/SKILL.md`. You can:
 - **Session files as state** — all decisions for a JD live in one file. Skills can recover from interruptions.
 - **Anti-fabrication by design** — provenance flags, verb discipline, and corrections logs prevent overclaiming even under pressure to impress
 - **AI fingerprint avoidance** — a dedicated rules file is loaded by all generation and critique skills, covering banned words and phrases (with technical exceptions), structural anti-patterns, positive markers, and a 12-item post-generation checklist
+
+---
+
+## Optional Modules
+
+These features are off by default and were generalized from a user's private fork of this toolkit adapted for industry/contract roles. They don't change default behavior — a fresh clone with an empty `config.md` behaves exactly as before.
+
+### Verified Metrics Table (always on if built)
+
+`/setup-build-kb` Phase 7 builds `resume_builder/support/verified_metrics.md` — a whitelist of every quantitative claim (%, $, counts) traceable to a specific experience-file achievement. `/make-resume`, `/edit-resume`, and `/critique` check every number against this table when it exists and is non-empty; anything untraceable gets replaced with directional language or flagged as a Tier 1 critique fix. This is a strict superset of Provenance Flags — it catches numbers that are directionally true but not verbatim-sourced, not just claims about publication status.
+
+### Contract/Employment Analysis (`config.md` → Contract/Employment Analysis: Enabled)
+
+For contract-to-hire, C2C, or vendor-layered industry roles. When enabled, `/make-resume` Phase 0 runs a **Sponsorship & Viability Gate** (stops if the JD requires citizenship/GC and your `config.md` doesn't state matching eligibility) and populates a **Compensation Analysis** table using 3-layer/4-layer C2C margin models you configure. Irrelevant to academic/research applications — leave disabled.
+
+### Recruiter Kit (`config.md` → Recruiter Kit: Enabled)
+
+When enabled, `/make-resume` also generates a recruiter outreach kit (email, LinkedIn connection note, voicemail script, 5 talking points) alongside the resume/CV, saved to `output/<Folder>/recruiter_kit_<name>.md`. Purely additive — doesn't change the core resume/CV/CL/critique pipeline.
+
+### `/optimize-linkedin`
+
+A 7th skill, standalone (not part of the JD pipeline): suggests copy-paste-ready LinkedIn profile edits driven by a primary "Main Goal" (JD keywords are secondary and never override it). Cross-references claims against your experience files and `verified_metrics.md` if they exist. See `.claude/skills/optimize-linkedin/SKILL.md` for the full spec.
+
+### Not ported (by design)
+
+Two features from the source fork were deliberately left out rather than generalized:
+- **CERW/CPRW writer-role auto-detection** (executive vs. individual-contributor register, switched by JD seniority signals) — genuinely useful for industry roles but would need real design work to fit an academic-CV-first default; noted here as a future idea rather than built speculatively.
+- **python-docx + LibreOffice DOCX/PDF pipeline** — this kit is intentionally LaTeX-only (see Key Design Decisions above); a second output format would cut against that.
 
 ---
 
