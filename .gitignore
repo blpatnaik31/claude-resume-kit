@@ -1,0 +1,15 @@
+# Personal / sensitive — never commit
+praveen-appraisal-analysis.html
+praveen-appraisal-session.md
+CSPO_Certificate.pdf
+Career_Workbook_Master_Lokapati.md
+interview_lessons.md
+
+# Large binary, exceeds GitHub's 100MB file limit
+AdobeXd/BFSI-AEM-Financial-Services.zip
+
+# OS / editor cruft
+desktop.ini
+
+# Local Claude Code settings (machine-specific, not shared)
+.claude/settings.local.json
