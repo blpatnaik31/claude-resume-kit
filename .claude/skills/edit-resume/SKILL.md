@@ -122,7 +122,7 @@ Proceeding without confirmation may make unwanted edits that break package consi
 Load ONLY what the confirmed edits need:
 
 - **All edits:** `resume_builder/support/ai_fingerprint_rules.md` — scan for banned words/patterns before and after edits
-- **Bullet expand/rewrite/add:** `resume_builder/experience/` files + matching bundle + `resume_builder/support/achievement_reframing_guide.md`
+- **Bullet expand/rewrite/add:** `resume_builder/experience/` files + matching bundle + `resume_builder/support/achievement_reframing_guide.md` + `resume_builder/support/verified_metrics.md` (if it exists and is non-empty) — any new or changed number must trace to the table
 - **Summary rewrite:** Bundle (S2 summary guide) + `resume_builder/support/skills_taxonomy.md`
 - **Cover letter edits:** `resume_builder/support/significance_*.md` + `resume_builder/reference/cl_reference.md`
 - **Simple fixes** (orphans, headers, spacing): No extra files needed
@@ -152,6 +152,7 @@ Update session file Edit N Status after each individual edit:
 | Page count | Match `config.md` Document Preferences | Trim/expand variable content |
 | Orphan | 2L bullet last line >= 70% | Pad or trim |
 | Title width | Position title + date fits 1 line | Shorten title |
+| Metric traceability | Every %/$/count in an edited bullet is in `verified_metrics.md` (if present) | Replace with directional language |
 | Compile | Clean pdflatex | Fix LaTeX errors |
 
 ### Cover Letter Verification Gates (if CL was edited)

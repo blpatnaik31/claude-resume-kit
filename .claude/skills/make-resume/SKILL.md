@@ -25,6 +25,7 @@ Read `config.md` Provenance Flags before generating any content. Verify every cl
 - Use the email from `config.md` Personal Info in all outputs
 - Resume bullets: ALL variable bullets are 2L (CV: 2L/3L mix OK, check `config.md` Document Preferences)
 - Source ALL bullet content from `resume_builder/experience/` files. Never fabricate.
+- Every %, $, or count in a bullet must trace to `resume_builder/support/verified_metrics.md` if that file exists and is non-empty. If a number isn't in the table, use directional language instead — see Metric Verification Gate in Phase 2.
 - Run `python3 resume_builder/helpers/char_count.py` after each section — the tool is authoritative
 
 ---
@@ -85,12 +86,32 @@ Defaults:
 
 If web search returns no results: use JD text + training knowledge. Flag: "Web search returned limited results — CL hooks may be generic."
 
+**If `config.md` Contract/Employment Analysis is Enabled: yes** (skip entirely otherwise — this section is off by default):
+
+- **Sponsorship & Viability Gate** (run before anything else in Phase 0): check the JD and `config.md` Sponsorship status. If the JD requires "US citizen/GC only" or similar and `config.md` doesn't state matching eligibility: output **⛔ STOP** and ask for explicit user override before proceeding. If a contract type mismatch is evident (e.g., JD is FTE-only but the session requests C2C): output **⚠️ mismatch** and ask how to proceed. Otherwise output **✅ PROCEED**.
+- **Compensation Analysis** — populate using the margin models from `config.md`:
+
+  | Field | Value |
+  |---|---|
+  | JD-stated comp range | |
+  | Market rate range | |
+  | Employment type | |
+  | Vendor layers (3 or 4) | |
+  | C2C bill rate estimate | |
+  | 3-layer C2C takeaway | |
+  | 4-layer C2C takeaway | |
+  | W2 equivalent | |
+  | Recommended ask (C2C) | |
+  | Recommended ask (W2/FTE) | |
+  | Negotiating floor | |
+
 **Produce all of these (reference `resume_builder/reference/session_file_template.md` for format):**
 - **JD Analysis** — classify every requirement as Direct / Bridge (with confidence) / Gap. Extract ATS keywords by category.
 - **Company Context** — mission, role purpose, culture signals, "why them" angle (from web research)
 - **Framing Strategy** — lead narrative, reframing map, emphasize/downplay, CL hooks, user focus directives
 - **Critique Context** — reviewer persona, competitive landscape, domain vocabulary
 - **Cover Letter Plan** — institution type, paragraph structure, hooks, jargon level
+- **Compensation Analysis** — only if Contract/Employment Analysis is enabled (see above)
 
 **Create output folder:**
 Derive folder name from JD filename: `JDs/JD_Acme.txt` → `output/Acme/`
@@ -176,6 +197,7 @@ If you proceed without confirmation, you will generate bullets the user didn't a
 1. `output/<FolderName>/session_<name>.md` (framing + confirmed bullet plan)
 2. `resume_builder/reference/critical_rules.md` — Character Limits, Bold Width Penalty, Orphan rules
 3. `resume_builder/support/ai_fingerprint_rules.md` — Banned words, structural rules, post-gen checklist
+4. `resume_builder/support/verified_metrics.md` if it exists and is non-empty — the metric whitelist for the gate below
 
 **Read template:** `resume_builder/templates/resume_template.tex` or `cv_template.tex` + `.cls`
 FIXED sections (from `config.md` FIXED Sections) are template-locked — only generate VARIABLE sections (Summary, Skills, Experience bullets/headers).
@@ -207,6 +229,9 @@ No OVER violations. Last line of 2L bullets >= 70% fill. **Fix before next posit
 ### PAGE FILL GATE
 Resume: <= 3 lines white space on last page. CV: check rendered line target from resume_reference.md. **If FAIL: add/trim variable bullets.**
 
+### METRIC VERIFICATION GATE (per position, if verified_metrics.md exists and is non-empty)
+For every %, $, or count in the position's bullets: confirm it appears in `resume_builder/support/verified_metrics.md`. **If a metric is not in the table: replace it with directional language before moving to the next position — never invent a percentage, dollar figure, or count.** If `verified_metrics.md` doesn't exist or is still the empty template, skip this gate and rely on Provenance Flags + experience-file sourcing alone.
+
 ### COMPILE GATE
 ```bash
 pdflatex -interaction=nonstopmode -output-directory=output/<FolderName> output/<FolderName>/e2e_<name>_resume.tex
@@ -216,6 +241,22 @@ Verify page counts match `config.md` Document Preferences. Use the Read tool to 
 Run the Post-Generation Verification checklist from `resume_builder/reference/resume_reference.md` before proceeding.
 
 Update Status → `Phase 2: Compile DONE`
+
+---
+
+## Recruiter Kit (optional — only if `config.md` Recruiter Kit is Enabled: yes)
+
+Generate using the Lead Narrative and Framing Strategy from Phase 0. Source all claims from `resume_builder/experience/` files (and `verified_metrics.md` if present) — no new claims.
+
+**A. Recruiter Email (≤150 words)** — subject line with role + key differentiator; 3-4 sentences: lead with the strongest verified metric for this JD, state role title, cite top 2 requirements met, years of experience, clear call to action; sign-off from `config.md` Personal Info.
+
+**B. LinkedIn Connection Note (≤300 chars)** — one sentence establishing relevance + one sentence value prop.
+
+**C. Voicemail Script (≤80 words)** — name → role applying for → key differentiator → contact info → callback ask.
+
+**D. Recruiter Talking Points (5 bullets)** — each mapped to a specific JD requirement, strongest match first — the 5 points to hit if a recruiter calls cold.
+
+Save to `output/<FolderName>/recruiter_kit_<name>.md`
 
 ---
 
@@ -229,7 +270,7 @@ Update session file Status:
 - `Next Critique: /critique output/<FolderName>/session_<name>.md`
 
 ### >>>>>> MANDATORY STOP <<<<<<
-Present: resume compilation summary (pages, char count results, any violations fixed).
+Present: resume compilation summary (pages, char count results, any violations fixed), and the recruiter kit summary if `config.md` Recruiter Kit is enabled.
 **You MUST wait for the user's explicit text response before continuing.**
 
 "Resume compiled and verified. Next steps:

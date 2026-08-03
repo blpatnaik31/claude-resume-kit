@@ -95,3 +95,23 @@ These are copied verbatim from your template every time.
 - **Resume package:** [N] pages + 1-page cover letter
 - **CV package:** [N] pages + 1-2 page cover letter
 - **Output .tex files ONLY** — user compiles locally
+
+---
+
+## Contract/Employment Analysis (optional — industry/contract-role users only)
+
+Off by default — irrelevant for academic/research CV generation. Set **Enabled: yes** to turn on the Sponsorship & Viability Gate and Compensation Analysis table in `/make-resume` Phase 0 (useful for contract-to-hire, C2C, or vendor-layered industry roles).
+
+- **Enabled:** no
+- **Sponsorship status:** [e.g., "US citizen/GC only", "no sponsorship needed", "open"]
+- **3-layer C2C margin model:** Vendor 15–25% margin → Employer 10–15% overhead
+- **4-layer C2C margin model:** Prime 10–15% → Mid-Vendor 10% → Employer 10%
+- **W2 equivalent formula:** C2C takeaway ÷ 1.25 (adjust to your tax/benefits situation)
+
+---
+
+## Recruiter Kit (optional)
+
+Off by default. Set **Enabled: yes** to have `/make-resume` also generate a recruiter outreach kit (email, LinkedIn connection note, voicemail script, talking points) alongside the resume/CV.
+
+- **Enabled:** no

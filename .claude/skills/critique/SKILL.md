@@ -61,6 +61,7 @@ Find and read the session file for the .tex being critiqued (use derivation prot
    - If session file lacks Company Context or Critique Context: do 1-2 web searches to fill gaps
 2. Read `resume_builder/reference/critique_framework.md`
 3. Read `resume_builder/support/ai_fingerprint_rules.md` — use Section 6 checklist in Part 7 verification
+3b. Read `resume_builder/support/verified_metrics.md` if it exists and is non-empty — needed for the Part 0 Metric Fabrication Check below
 3. Read the .tex file(s) — derive paths from session file Output Files, or from `$ARGUMENTS`
 4. Read the JD (path from `$ARGUMENTS` or session file)
 5. Read the relevant bundle (`resume_builder/bundles/bundle_[role_type].md` — from session file)
@@ -77,7 +78,9 @@ Find and read the session file for the .tex being critiqued (use derivation prot
 8. If a prior critique exists (`output/<FolderName>/critique_<name>.md`): read it and note previous score.
 8b. **Paper Hook Verification:** If the CL cites named papers, PIs, programs, or publications, web-search to verify title, journal, year, and PI affiliation. Flag factual errors as Tier 1 fixes.
 
-9. **Run the full critique per critique_framework.md. The output MUST contain ALL 8 sections** (even if the framework file has partially compacted, produce every section):
+9. **Part 0 — Metric Fabrication Check (run first, before scoring, if `verified_metrics.md` exists and is non-empty):** cross-check every %, $, or count in the resume/CV and CL against the table. Any number not present in the table is a Tier 1 fix — flag it by quoting the claim, the bullet it's in, and "UNVERIFIED — not in verified_metrics.md." Also flag title inflation (a title in the output that doesn't match any position in the experience files) as Tier 1. If `verified_metrics.md` doesn't exist or is empty, skip this part and rely on Provenance Flags cross-checking as before.
+
+9b. **Run the full critique per critique_framework.md. The output MUST contain ALL 8 sections** (even if the framework file has partially compacted, produce every section):
 
     1. **Domain-Specialist Lens** — 7 elements:
        (a) Reviewer persona (b) Company context (c) JD vocabulary extraction (d) Domain vocabulary map
