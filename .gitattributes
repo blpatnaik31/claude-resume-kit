@@ -1,0 +1,12 @@
+# Normalize line endings across Windows and Ubuntu checkouts.
+# Git stores LF in the repo and converts to the platform's native
+# ending on checkout (CRLF on Windows, LF on Ubuntu/macOS).
+* text=auto eol=lf
+
+# Keep binary-ish/generated formats untouched.
+*.tex text eol=lf
+*.cls text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
